@@ -1,10 +1,10 @@
 <?php
-
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Inertia\ExceptionResponse;
@@ -27,15 +27,19 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
 
-        Inertia::handleExceptionsUsing(function (ExceptionResponse $response) {
-    if (in_array($response->statusCode(), [403, 404])) {
-        return $response->render('ErrorPage', [
-            'status' => $response->statusCode(),
-        ])->withSharedData();
-    }
+        // Chapitre 1.10 : traduction des routes
+        Route::resourceVerbs(['create' => 'nouveau', 'edit' => 'modifier']);
 
-    return null;
-});
+        // Chapitre 1.08 : gestion des erreurs 403 et 404
+        Inertia::handleExceptionsUsing(function (ExceptionResponse $response) {
+            if (in_array($response->statusCode(), [403, 404])) {
+                return $response->render('ErrorPage', [
+                    'status' => $response->statusCode(),
+                ])->withSharedData();
+            }
+
+            return null;
+        });
     }
 
     /**
