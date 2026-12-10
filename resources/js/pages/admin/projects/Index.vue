@@ -1,6 +1,19 @@
 
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
+
+import {
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from '@/components/ui/dialog';
+
+import { Form, Head, Link } from '@inertiajs/vue3';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -10,8 +23,7 @@ import {
     TableHeader,
     TableRow,
 } from '@/components/ui/table';
-import { create, index } from '@/routes/admin/projects';
-
+import { create, edit, index } from '@/routes/admin/projects';
 defineOptions({
     layout: {
         breadcrumbs: [{ title: 'Projets', href: index() }],
@@ -39,14 +51,70 @@ defineProps({
                 <TableRow>
                     <TableHead>Titre</TableHead>
                     <TableHead>Adresse</TableHead>
+                    <TableHead>Actions</TableHead>
                 </TableRow>
             </TableHeader>
-            <TableBody>
-                <TableRow v-for="project in projects" :key="project.id">
-                    <TableCell class="font-medium">{{ project.title }}</TableCell>
-                    <TableCell>/projets/{{ project.slug }}</TableCell>
-                </TableRow>
-            </TableBody>
+     <TableBody>
+    <TableRow v-for="project in projects" :key="project.id">
+        <TableCell class="font-medium">
+            {{ project.title }}
+        </TableCell>
+
+        <TableCell>
+            /projets/{{ project.slug }}
+        </TableCell>
+
+     <TableCell>
+    <div class="flex items-center gap-2">
+        <Button as-child variant="outline" size="sm">
+            <Link :href="edit(project)">Modifier</Link>
+        </Button>
+
+        <Dialog>
+            <DialogTrigger as-child>
+                <Button variant="destructive" size="sm">
+                    Supprimer
+                </Button>
+            </DialogTrigger>
+
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>
+                        Supprimer « {{ project.title }} » ?
+                    </DialogTitle>
+
+                    <DialogDescription>
+                        Cette action est irréversible.
+                        Le projet sera définitivement supprimé.
+                    </DialogDescription>
+                </DialogHeader>
+
+                <Form
+                    v-bind="ProjectController.destroy.form(project)"
+                    v-slot="{ processing }"
+                >
+                    <DialogFooter>
+                        <DialogClose as-child>
+                            <Button variant="outline" type="button">
+                                Annuler
+                            </Button>
+                        </DialogClose>
+
+                        <Button
+                            type="submit"
+                            variant="destructive"
+                            :disabled="processing"
+                        >
+                            Supprimer
+                        </Button>
+                    </DialogFooter>
+                </Form>
+            </DialogContent>
+        </Dialog>
+    </div>
+</TableCell>
+    </TableRow>
+</TableBody>
         </Table>
     </div>
 </template>

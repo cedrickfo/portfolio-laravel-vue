@@ -41,5 +41,48 @@ public function store(ProjectRequest $request): RedirectResponse
     return to_route('admin.projects.index');
 }
 
+public function edit(Project $project): Response
+{
+    $project->load('tags');
+
+    return Inertia::render('admin/projects/Edit', [
+        'project' => [
+            'id' => $project->id,
+            'title' => $project->title,
+            'summary' => $project->summary,
+            'content' => $project->content,
+            'demo_url' => $project->demo_url,
+            'repo_url' => $project->repo_url,
+            'tags' => $project->tags->pluck('id'),
+        ],
+        'tags' => Tag::orderBy('name')->get(['id', 'name']),
+    ]);
+}
+
+public function update(ProjectRequest $request, Project $project): RedirectResponse
+{
+    $project->update($request->safe()->except('tags'));
+
+    $project->tags()->sync($request->validated('tags', []));
+
+    Inertia::flash('toast', [
+        'type' => 'success',
+        'message' => 'Projet modifié.',
+    ]);
+
+    return to_route('admin.projects.index');
+}
+public function destroy(Project $project): RedirectResponse
+{
+    $project->delete();
+
+    Inertia::flash('toast', [
+        'type' => 'success',
+        'message' => 'Projet supprimé.',
+    ]);
+
+    return to_route('admin.projects.index');
+}
+
 
 }
