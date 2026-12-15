@@ -1,4 +1,3 @@
-
 <script setup>
 import { Form, Head } from '@inertiajs/vue3';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
@@ -10,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { edit, index } from '@/routes/admin/projects';
+import RichTextEditor from '@/components/RichTextEditor.vue';
 
 defineOptions({
     layout: (pageProps) => ({
@@ -36,17 +36,13 @@ defineProps({
 
         <Form
             v-bind="ProjectController.update.form(project)"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors, processing, progress }"
             class="space-y-6"
             novalidate
         >
             <div class="grid gap-2">
                 <Label for="title">Titre</Label>
-                <Input
-                    id="title"
-                    name="title"
-                    :default-value="project.title"
-                />
+                <Input id="title" name="title" :default-value="project.title" />
                 <InputError :message="errors.title || errors.slug" />
             </div>
 
@@ -73,6 +69,18 @@ defineProps({
             </div>
 
             <div class="grid gap-2">
+                <Label>Contenu</Label>
+
+                <RichTextEditor
+                    name="content"
+                    label="Contenu du projet"
+                    :default-value="project.content"
+                />
+
+                <InputError :message="errors.content" />
+            </div>
+
+            <div class="grid gap-2">
                 <Label for="repo_url">Lien du code</Label>
                 <Input
                     id="repo_url"
@@ -83,10 +91,32 @@ defineProps({
                 <InputError :message="errors.repo_url" />
             </div>
 
+            <div class="grid gap-2">
+                <Label for="cover">Image de couverture</Label>
+
+                <img
+                    v-if="project.cover_url"
+                    :src="project.cover_url"
+                    alt=""
+                    class="w-48 rounded"
+                />
+
+                <Input id="cover" name="cover" type="file" accept="image/*" />
+
+                <progress
+                    v-if="progress"
+                    :value="progress.percentage"
+                    max="100"
+                    class="w-full"
+                >
+                    {{ progress.percentage }} %
+                </progress>
+
+                <InputError :message="errors.cover" />
+            </div>
+
             <fieldset class="grid gap-2">
-                <legend class="mb-2 text-sm font-medium">
-                    Technologies
-                </legend>
+                <legend class="mb-2 text-sm font-medium">Technologies</legend>
 
                 <Label
                     v-for="tag in tags"

@@ -9,14 +9,14 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-   public function up(): void
-{
-    Schema::create('project_tag', function (Blueprint $table) {
-        $table->foreignId('project_id')->constrained()->cascadeOnDelete();
-        $table->foreignId('tag_id')->constrained()->cascadeOnDelete();
-        $table->primary(['project_id', 'tag_id']);
-    });
-}
+    public function up(): void
+    {
+        Schema::create('project_tag', function (Blueprint $table) {
+            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('tag_id')->constrained()->cascadeOnDelete();
+            $table->primary(['project_id', 'tag_id']);
+        });
+    }
 
     /**
      * Reverse the migrations.

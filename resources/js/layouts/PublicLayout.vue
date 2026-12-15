@@ -7,9 +7,7 @@ import { index as projectsIndex } from '@/routes/projects';
 <template>
     <div class="mx-auto max-w-4xl px-4">
         <header class="flex items-center justify-between py-6">
-            <Link :href="home()" class="font-semibold">
-                Cedrick Fotso
-            </Link>
+            <Link :href="home()" class="font-semibold"> Cedrick Fotso </Link>
 
             <nav class="flex gap-4">
                 <Link :href="projectsIndex()">Projets</Link>
@@ -22,8 +20,6 @@ import { index as projectsIndex } from '@/routes/projects';
             <slot />
         </main>
 
-        <footer class="py-6 text-sm">
-            © Cedrick Fotso
-        </footer>
+        <footer class="py-6 text-sm">© Cedrick Fotso</footer>
     </div>
 </template>

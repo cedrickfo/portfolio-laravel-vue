@@ -16,27 +16,24 @@ class ProjectFactory extends Factory
      *
      * @return array<string, mixed>
      */
-  public function definition(): array
-{
-    $title = fake()->unique()->sentence(3);
+    public function definition(): array
+    {
+        $title = fake()->unique()->sentence(3);
 
-    return [
-        'title' => $title,
-        'slug' => Str::slug($title),
-        'summary' => fake()->sentence(12),
-        'content' => '<p>'.fake()->paragraph().'</p>',
-        'demo_url' => fake()->url(),
-        'repo_url' => 'https://github.com/'.fake()->userName().'/'.Str::slug($title),
-        'published_at' => now(),
-        'position' => 0,
-    ];
-}
+        return [
+            'title' => $title,
+            'slug' => Str::slug($title),
+            'summary' => fake()->sentence(12),
+            'content' => '<p>'.fake()->paragraph().'</p>',
+            'demo_url' => fake()->url(),
+            'repo_url' => 'https://github.com/'.fake()->userName().'/'.Str::slug($title),
+            'published_at' => now(),
+            'position' => 0,
+        ];
+    }
 
-public function draft(): static
-{
-    return $this->state(['published_at' => null]);
-}
-
-
-
+    public function draft(): static
+    {
+        return $this->state(['published_at' => null]);
+    }
 }

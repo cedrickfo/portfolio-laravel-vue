@@ -3,86 +3,109 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use App\Models\Project;
-use Inertia\Inertia;
-use Inertia\Response;
 use App\Http\Requests\ProjectRequest;
+use App\Models\Project;
 use App\Models\Tag;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Storage;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class ProjectController extends Controller
 {
     public function index(): Response
-{
-    return Inertia::render('admin/projects/Index', [
-        'projects' => Project::orderBy('position')->get(['id', 'title', 'slug']),
-    ]);
-}
+    {
+        return Inertia::render('admin/projects/Index', [
+            'projects' => Project::orderBy('position')->get(['id', 'title', 'slug']),
+        ]);
+    }
 
-public function create(): Response
-{
-    return Inertia::render('admin/projects/Create', [
-        'tags' => Tag::orderBy('name')->get(['id', 'name']),
-    ]);
-}
+    public function create(): Response
+    {
+        return Inertia::render('admin/projects/Create', [
+            'tags' => Tag::orderBy('name')->get(['id', 'name']),
+        ]);
+    }
 
-public function store(ProjectRequest $request): RedirectResponse
-{
-    $project = Project::create([
-        ...$request->safe()->except('tags'),
-        'position' => Project::max('position') + 1,
-    ]);
+    public function store(ProjectRequest $request): RedirectResponse
+    {
+        $data = $request->safe()->except(['tags', 'cover']);
 
-    $project->tags()->sync($request->validated('tags', []));
+        if ($request->hasFile('cover')) {
+            $data['cover_path'] = $request->file('cover')->store('projects', 'public');
+        }
 
-    Inertia::flash('toast', ['type' => 'success', 'message' => 'Projet créé.']);
+        $project = Project::create([
+            ...$data,
+            'position' => Project::max('position') + 1,
+        ]);
 
-    return to_route('admin.projects.index');
-}
+        $project->tags()->sync($request->validated('tags', []));
 
-public function edit(Project $project): Response
-{
-    $project->load('tags');
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Projet créé.',
+        ]);
 
-    return Inertia::render('admin/projects/Edit', [
-        'project' => [
-            'id' => $project->id,
-            'title' => $project->title,
-            'summary' => $project->summary,
-            'content' => $project->content,
-            'demo_url' => $project->demo_url,
-            'repo_url' => $project->repo_url,
-            'tags' => $project->tags->pluck('id'),
-        ],
-        'tags' => Tag::orderBy('name')->get(['id', 'name']),
-    ]);
-}
+        return to_route('admin.projects.index');
+    }
 
-public function update(ProjectRequest $request, Project $project): RedirectResponse
-{
-    $project->update($request->safe()->except('tags'));
+    public function edit(Project $project): Response
+    {
+        $project->load('tags');
 
-    $project->tags()->sync($request->validated('tags', []));
+        return Inertia::render('admin/projects/Edit', [
+            'project' => [
+                'id' => $project->id,
+                'title' => $project->title,
+                'summary' => $project->summary,
+                'content' => $project->content,
+                'demo_url' => $project->demo_url,
+                'repo_url' => $project->repo_url,
+                'cover_url' => $project->cover_url,
+                'tags' => $project->tags->pluck('id'),
+            ],
+            'tags' => Tag::orderBy('name')->get(['id', 'name']),
+        ]);
+    }
 
-    Inertia::flash('toast', [
-        'type' => 'success',
-        'message' => 'Projet modifié.',
-    ]);
+    public function update(ProjectRequest $request, Project $project): RedirectResponse
+    {
+        $data = $request->safe()->except(['tags', 'cover']);
 
-    return to_route('admin.projects.index');
-}
-public function destroy(Project $project): RedirectResponse
-{
-    $project->delete();
+        if ($request->hasFile('cover')) {
+            if ($project->cover_path && str_starts_with($project->cover_path, 'projects/')) {
+                Storage::disk('public')->delete($project->cover_path);
+            }
 
-    Inertia::flash('toast', [
-        'type' => 'success',
-        'message' => 'Projet supprimé.',
-    ]);
+            $data['cover_path'] = $request->file('cover')->store('projects', 'public');
+        }
 
-    return to_route('admin.projects.index');
-}
+        $project->update($data);
 
+        $project->tags()->sync($request->validated('tags', []));
 
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Projet modifié.',
+        ]);
+
+        return to_route('admin.projects.index');
+    }
+
+    public function destroy(Project $project): RedirectResponse
+    {
+        if ($project->cover_path && str_starts_with($project->cover_path, 'projects/')) {
+            Storage::disk('public')->delete($project->cover_path);
+        }
+
+        $project->delete();
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => 'Projet supprimé.',
+        ]);
+
+        return to_route('admin.projects.index');
+    }
 }

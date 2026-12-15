@@ -25,7 +25,7 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
 
-       {
+    {
         title: 'Projets',
         href: adminProjectsIndex(),
         icon: FolderKanban,

@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
         // User::factory(10)->create();
 
         User::factory()->create([
-    'name' => 'Cedrick Fotso',
-    'email' => 'fotsocedrick40@yahoo.com',
-]);
+            'name' => 'Cedrick Fotso',
+            'email' => 'fotsocedrick40@yahoo.com',
+        ]);
 
-$this->call(ProjectSeeder::class);
+        $this->call(ProjectSeeder::class);
 
     }
 }

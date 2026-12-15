@@ -1,4 +1,3 @@
-
 <script setup>
 import { Form, Head } from '@inertiajs/vue3';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
@@ -10,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Textarea } from '@/components/ui/textarea';
 import { create, index } from '@/routes/admin/projects';
+import RichTextEditor from '@/components/RichTextEditor.vue';
 
 defineOptions({
     layout: {
@@ -33,7 +33,7 @@ defineProps({
 
         <Form
             v-bind="ProjectController.store.form()"
-            v-slot="{ errors, processing }"
+            v-slot="{ errors, processing, progress }"
             class="space-y-6"
             novalidate
         >
@@ -50,6 +50,12 @@ defineProps({
             </div>
 
             <div class="grid gap-2">
+                <Label>Contenu</Label>
+                <RichTextEditor name="content" label="Contenu du projet" />
+                <InputError :message="errors.content" />
+            </div>
+
+            <div class="grid gap-2">
                 <Label for="demo_url">Lien de la démo</Label>
                 <Input id="demo_url" name="demo_url" type="url" />
                 <InputError :message="errors.demo_url" />
@@ -61,6 +67,22 @@ defineProps({
                 <InputError :message="errors.repo_url" />
             </div>
 
+            <div class="grid gap-2">
+                <Label for="cover">Image de couverture</Label>
+
+                <Input id="cover" name="cover" type="file" accept="image/*" />
+
+                <progress
+                    v-if="progress"
+                    :value="progress.percentage"
+                    max="100"
+                    class="w-full"
+                >
+                    {{ progress.percentage }} %
+                </progress>
+
+                <InputError :message="errors.cover" />
+            </div>
             <fieldset class="grid gap-2">
                 <legend class="mb-2 text-sm font-medium">Technologies</legend>
                 <Label

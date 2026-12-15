@@ -1,4 +1,3 @@
-
 <script setup>
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
 
@@ -54,67 +53,72 @@ defineProps({
                     <TableHead>Actions</TableHead>
                 </TableRow>
             </TableHeader>
-     <TableBody>
-    <TableRow v-for="project in projects" :key="project.id">
-        <TableCell class="font-medium">
-            {{ project.title }}
-        </TableCell>
+            <TableBody>
+                <TableRow v-for="project in projects" :key="project.id">
+                    <TableCell class="font-medium">
+                        {{ project.title }}
+                    </TableCell>
 
-        <TableCell>
-            /projets/{{ project.slug }}
-        </TableCell>
+                    <TableCell> /projets/{{ project.slug }} </TableCell>
 
-     <TableCell>
-    <div class="flex items-center gap-2">
-        <Button as-child variant="outline" size="sm">
-            <Link :href="edit(project)">Modifier</Link>
-        </Button>
-
-        <Dialog>
-            <DialogTrigger as-child>
-                <Button variant="destructive" size="sm">
-                    Supprimer
-                </Button>
-            </DialogTrigger>
-
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>
-                        Supprimer « {{ project.title }} » ?
-                    </DialogTitle>
-
-                    <DialogDescription>
-                        Cette action est irréversible.
-                        Le projet sera définitivement supprimé.
-                    </DialogDescription>
-                </DialogHeader>
-
-                <Form
-                    v-bind="ProjectController.destroy.form(project)"
-                    v-slot="{ processing }"
-                >
-                    <DialogFooter>
-                        <DialogClose as-child>
-                            <Button variant="outline" type="button">
-                                Annuler
+                    <TableCell>
+                        <div class="flex items-center gap-2">
+                            <Button as-child variant="outline" size="sm">
+                                <Link :href="edit(project)">Modifier</Link>
                             </Button>
-                        </DialogClose>
 
-                        <Button
-                            type="submit"
-                            variant="destructive"
-                            :disabled="processing"
-                        >
-                            Supprimer
-                        </Button>
-                    </DialogFooter>
-                </Form>
-            </DialogContent>
-        </Dialog>
-    </div>
-</TableCell>
-    </TableRow>
-</TableBody>
+                            <Dialog>
+                                <DialogTrigger as-child>
+                                    <Button variant="destructive" size="sm">
+                                        Supprimer
+                                    </Button>
+                                </DialogTrigger>
+
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>
+                                            Supprimer « {{ project.title }} » ?
+                                        </DialogTitle>
+
+                                        <DialogDescription>
+                                            Cette action est irréversible. Le
+                                            projet sera définitivement supprimé.
+                                        </DialogDescription>
+                                    </DialogHeader>
+
+                                    <Form
+                                        v-bind="
+                                            ProjectController.destroy.form(
+                                                project,
+                                            )
+                                        "
+                                        v-slot="{ processing }"
+                                    >
+                                        <DialogFooter>
+                                            <DialogClose as-child>
+                                                <Button
+                                                    variant="outline"
+                                                    type="button"
+                                                >
+                                                    Annuler
+                                                </Button>
+                                            </DialogClose>
+
+                                            <Button
+                                                type="submit"
+                                                variant="destructive"
+                                                :disabled="processing"
+                                            >
+                                                Supprimer
+                                            </Button>
+                                        </DialogFooter>
+                                    </Form>
+                                </DialogContent>
+                            </Dialog>
+                        </div>
+                    </TableCell>
+                </TableRow>
+            </TableBody>
         </Table>
     </div>
 </template>
