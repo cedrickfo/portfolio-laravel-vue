@@ -16,8 +16,8 @@ class ProjectController extends Controller
     public function index(): Response
     {
         return Inertia::render('admin/projects/Index', [
-            'projects' => Project::orderBy('position')->get(['id', 'title', 'slug']),
-        ]);
+            'projects' => Project::orderBy('position')
+                ->get(['id', 'title', 'slug', 'published_at']),        ]);
     }
 
     public function create(): Response
@@ -107,5 +107,58 @@ class ProjectController extends Controller
         ]);
 
         return to_route('admin.projects.index');
+    }
+
+    public function togglePublished(Project $project): RedirectResponse
+    {
+        $project->update([
+            'published_at' => $project->published_at ? null : now(),
+        ]);
+
+        Inertia::flash('toast', [
+            'type' => 'success',
+            'message' => $project->published_at
+                ? 'Projet publié.'
+                : 'Projet repassé en brouillon.',
+        ]);
+
+        return to_route('admin.projects.index');
+    }
+
+    public function moveUp(Project $project): RedirectResponse
+    {
+        $previous = Project::where('position', '<', $project->position)
+            ->orderByDesc('position')
+            ->first();
+
+        if ($previous) {
+            $this->swapPositions($project, $previous);
+        }
+
+        return to_route('admin.projects.index');
+    }
+
+    public function moveDown(Project $project): RedirectResponse
+    {
+        $next = Project::where('position', '>', $project->position)
+            ->orderBy('position')
+            ->first();
+
+        if ($next) {
+            $this->swapPositions($project, $next);
+        }
+
+        return to_route('admin.projects.index');
+    }
+
+    private function swapPositions(Project $first, Project $second): void
+    {
+        [$first->position, $second->position] = [
+            $second->position,
+            $first->position,
+        ];
+
+        $first->save();
+        $second->save();
     }
 }

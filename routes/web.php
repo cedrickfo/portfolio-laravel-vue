@@ -1,15 +1,12 @@
+
 <?php
 
 use App\Http\Controllers\Admin;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Home', [
-        'author' => 'Cedrick Fotso',
-    ]);
-})->name('home');
+Route::get('/', HomeController::class)->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'Dashboard')->name('dashboard');
@@ -33,6 +30,18 @@ Route::middleware(['auth', 'verified'])
             ->except('show')
             ->names('projects')
             ->parameters(['projets' => 'project']);
+
+        // Publier ou dépublier un projet
+        Route::patch('projets/{project}/publication', [Admin\ProjectController::class, 'togglePublished'])
+            ->name('projects.toggle-published');
+
+        // Monter un projet dans la liste
+        Route::patch('projets/{project}/monter', [Admin\ProjectController::class, 'moveUp'])
+            ->name('projects.move-up');
+
+        // Descendre un projet dans la liste
+        Route::patch('projets/{project}/descendre', [Admin\ProjectController::class, 'moveDown'])
+            ->name('projects.move-down');
     });
 
 require __DIR__.'/settings.php';

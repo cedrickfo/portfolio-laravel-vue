@@ -3,6 +3,11 @@
 @import 'tw-animate-css';
 @plugin '@tailwindcss/typography';
 
+@theme {
+    --color-brand: #2563eb;
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
