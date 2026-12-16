@@ -33,7 +33,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Chapitre 1.08 : gestion des erreurs 403 et 404
         Inertia::handleExceptionsUsing(function (ExceptionResponse $response) {
-            if (in_array($response->statusCode(), [403, 404])) {
+
+if (in_array($response->statusCode(), [403, 404, 429])) {
                 return $response->render('ErrorPage', [
                     'status' => $response->statusCode(),
                 ])->withSharedData();

@@ -12,14 +12,13 @@ defineProps({
 </script>
 
 <template>
-
-<Head title="Accueil">
-    <meta
-        head-key="description"
-        name="description"
-        content="Portfolio de Cedrick Fotso, développeur web en formation à l'IFOSUP de Wavre. Découvrez mes projets réalisés avec Laravel, Vue.js, PHP et JavaScript."
-    />
-</Head>
+    <Head title="Accueil">
+        <meta
+            head-key="description"
+            name="description"
+            content="Portfolio de Cedrick Fotso, développeur web en formation à l'IFOSUP de Wavre. Découvrez mes projets réalisés avec Laravel, Vue.js, PHP et JavaScript."
+        />
+    </Head>
 
     <!-- Présentation -->
     <section class="space-y-4 py-12 md:py-20">

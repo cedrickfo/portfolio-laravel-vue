@@ -6,14 +6,13 @@ defineProps({
 </script>
 
 <template>
-
-<Head :title="project.title">
-    <meta
-        head-key="description"
-        name="description"
-        :content="project.summary"
-    />
-</Head>
+    <Head :title="project.title">
+        <meta
+            head-key="description"
+            name="description"
+            :content="project.summary"
+        />
+    </Head>
     <article>
         <h1>{{ project.title }}</h1>
         <p>{{ project.summary }}</p>

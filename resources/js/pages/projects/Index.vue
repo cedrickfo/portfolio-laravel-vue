@@ -8,14 +8,13 @@ defineProps({
 </script>
 
 <template>
-
-<Head title="Projets">
-    <meta
-        head-key="description"
-        name="description"
-        content="Découvrez les projets web de Cedrick Fotso, réalisés avec HTML, CSS, JavaScript, PHP, Laravel et Vue.js."
-    />
-</Head>
+    <Head title="Projets">
+        <meta
+            head-key="description"
+            name="description"
+            content="Découvrez les projets web de Cedrick Fotso, réalisés avec HTML, CSS, JavaScript, PHP, Laravel et Vue.js."
+        />
+    </Head>
     <h1>Mes projets</h1>
 
     <ul>

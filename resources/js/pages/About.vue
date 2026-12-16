@@ -3,14 +3,13 @@ import { Head } from '@inertiajs/vue3';
 </script>
 
 <template>
-
-<Head title="À propos">
-    <meta
-        head-key="description"
-        name="description"
-        content="Découvrez le parcours, les compétences techniques et les projets de Cedrick Fotso, étudiant en BES Webdeveloper à l'IFOSUP de Wavre."
-    />
-</Head>
+    <Head title="À propos">
+        <meta
+            head-key="description"
+            name="description"
+            content="Découvrez le parcours, les compétences techniques et les projets de Cedrick Fotso, étudiant en BES Webdeveloper à l'IFOSUP de Wavre."
+        />
+    </Head>
 
     <article class="prose max-w-none py-8 dark:prose-invert">
         <h1 class="font-display">À propos de moi</h1>
