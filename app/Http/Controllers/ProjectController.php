@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Project;
@@ -8,6 +7,7 @@ use Inertia\Response;
 
 class ProjectController extends Controller
 {
+    // Afficher la liste des projets publiés
     public function index(): Response
     {
         $projects = Project::published()
@@ -27,10 +27,13 @@ class ProjectController extends Controller
         ]);
     }
 
+    // Afficher la fiche d'un projet publié
     public function show(Project $project): Response
     {
+        // Empêcher l'accès aux projets non publiés
         abort_if($project->published_at === null, 404);
 
+        // Charger les tags associés au projet
         $project->load('tags');
 
         return Inertia::render('projects/Show', [
@@ -45,6 +48,12 @@ class ProjectController extends Controller
                 ),
                 'cover_url' => $project->cover_url,
                 'tags' => $project->tags->pluck('name'),
+            ],
+        ])->withViewData([
+            'meta' => [
+                'title' => $project->title,
+                'description' => $project->summary,
+                'image' => $project->cover_url,
             ],
         ]);
     }
