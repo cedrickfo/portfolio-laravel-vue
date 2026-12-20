@@ -2,6 +2,7 @@
 <?php
 
 use App\Models\Project;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('a project page has Open Graph tags in the HTML', function () {
     Project::factory()->create([
@@ -20,4 +21,13 @@ test('a project page has Open Graph tags in the HTML', function () {
             false
         )
         ->assertSee('/storage/images/table-du-terroir.jpg', false);
+
+});
+
+test('the legal notice page exists', function () {
+    $this->get('/mentions-legales')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Legal')
+        );
 });

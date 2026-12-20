@@ -21,11 +21,11 @@ defineProps({
         />
 
         <div class="space-y-2 p-4">
-            <h3 class="font-display text-lg font-bold">
+            <h2 class="font-display text-lg font-semibold">
                 <Link :href="show(project)" class="hover:text-brand">
                     {{ project.title }}
                 </Link>
-            </h3>
+            </h2>
 
             <p class="text-sm text-muted-foreground">
                 {{ project.summary }}
