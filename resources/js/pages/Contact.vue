@@ -18,42 +18,60 @@ import { Textarea } from '@/components/ui/textarea';
         />
     </Head>
 
-    <div class="max-w-xl space-y-6 py-8">
-        <h1 class="font-display text-3xl font-bold md:text-4xl">Contact</h1>
+    <section class="py-8 md:py-12">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <!-- Colonne gauche : formulaire -->
+            <div class="space-y-6">
+                <h1 class="font-display text-3xl font-bold md:text-4xl">
+                    Contact
+                </h1>
 
-        <Form
-            v-bind="ContactController.store.form()"
-            :reset-on-success="['name', 'email', 'message']"
-            v-slot="{ errors, processing }"
-            class="space-y-6"
-        >
-            <div class="grid gap-2">
-                <Label for="name">Nom</Label>
-                <Input id="name" name="name" autocomplete="name" />
-                <InputError :message="errors.name" />
+                <Form
+                    v-bind="ContactController.store.form()"
+                    :reset-on-success="['name', 'email', 'message']"
+                    v-slot="{ errors, processing }"
+                    class="space-y-6"
+                >
+                    <div class="grid gap-2">
+                        <Label for="name">Nom</Label>
+                        <Input id="name" name="name" autocomplete="name" />
+                        <InputError :message="errors.name" />
+                    </div>
+
+                    <div class="grid gap-2">
+                        <Label for="email">Adresse e-mail</Label>
+                        <Input
+                            id="email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                        />
+                        <InputError :message="errors.email" />
+                    </div>
+
+                    <div class="grid gap-2">
+                        <Label for="message">Message</Label>
+                        <Textarea id="message" name="message" rows="6" />
+                        <InputError :message="errors.message" />
+                    </div>
+
+                    <Button type="submit" :disabled="processing">
+                        <Spinner v-if="processing" />
+                        Envoyer
+                    </Button>
+                </Form>
             </div>
 
-            <div class="grid gap-2">
-                <Label for="email">Adresse e-mail</Label>
-                <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
+            <!-- Colonne droite : votre photo -->
+            <div class="flex justify-center lg:justify-end">
+                <img
+                    src="/storage/images/cedrick.webp"
+                    alt="Cedrick Fotso travaillant sur son ordinateur portable"
+                    width="900"
+                    height="771"
+                    class="w-full max-w-sm rounded-2xl border border-blue-400/30 object-cover shadow-xl"
                 />
-                <InputError :message="errors.email" />
             </div>
-
-            <div class="grid gap-2">
-                <Label for="message">Message</Label>
-                <Textarea id="message" name="message" rows="6" />
-                <InputError :message="errors.message" />
-            </div>
-
-            <Button type="submit" :disabled="processing">
-                <Spinner v-if="processing" />
-                Envoyer
-            </Button>
-        </Form>
-    </div>
+        </div>
+    </section>
 </template>
